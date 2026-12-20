@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101b18" />
+    <title>Focus Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Focus Tracker</span>
+        </div>
+        <button class="icon-button" id="themeButton" type="button" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M18.36 5.64l-1.42 1.42M7.06 16.94l-1.42 1.42" />
+            <circle cx="12" cy="12" r="4" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="focus-card" aria-label="Focus timer">
+        <div class="mode-tabs" role="tablist" aria-label="Timer mode">
+          <button class="mode-button active" type="button" data-mode="focus">Focus</button>
+          <button class="mode-button" type="button" data-mode="short">Short break</button>
+          <button class="mode-button" type="button" data-mode="long">Long break</button>
+        </div>
+
+        <div class="timer-wrap">
+          <svg class="progress-ring" viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="progress-track" cx="120" cy="120" r="108"></circle>
+            <circle class="progress-value" cx="120" cy="120" r="108"></circle>
+          </svg>
+          <div class="timer-display">
+            <span id="timeDisplay">25:00</span>
+            <span class="timer-label" id="timerLabel">Ready to focus</span>
+          </div>
+        </div>
+
+        <div class="timer-actions">
+          <button class="primary-button" id="startButton" type="button">Start focus</button>
+          <button class="secondary-button" id="resetButton" type="button" aria-label="Reset timer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 11a8 8 0 1 1-2.34-5.66L20 7.66M20 3v4.66h-4.66" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="tasks-section" aria-labelledby="tasksTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Today</p>
+            <h1 id="tasksTitle">My tasks</h1>
+          </div>
+          <span class="task-count" id="taskCount">0 tasks</span>
+        </div>
+
+        <form class="task-form" id="taskForm">
+          <input id="taskInput" type="text" placeholder="Add a task..." autocomplete="off" maxlength="100" />
+          <button type="submit" aria-label="Add task">+</button>
+        </form>
+        <ul class="task-list" id="taskList"></ul>
+      </section>
+
+      <footer>
+        <span id="sessionCount">0 sessions completed</span>
+      </footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
